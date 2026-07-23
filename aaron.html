@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aaron Henderson</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f0ede6;
+      --surface: #e8e4dc;
+      --border: #d4cfc5;
+      --accent: #e8440a;
+      --text: #1a1714;
+      --muted: #7a7470;
+      --light: #b0aa9f;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--accent); }
+
+    .page {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 72px 32px 80px;
+    }
+
+    /* HEADER */
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 24px;
+      padding-bottom: 40px;
+      border-bottom: 1.5px solid var(--text);
+      animation: up 0.5s ease both;
+    }
+
+    h1 {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(40px, 7vw, 64px);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .role {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .contact-stack {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-self: end;
+    }
+
+    .contact-stack a {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      transition: color 0.15s;
+      white-space: nowrap;
+    }
+
+    .contact-stack a:hover { color: var(--accent); }
+
+    /* SECTION */
+    section {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--border);
+      animation: up 0.5s ease both;
+    }
+
+    section:nth-child(2) { animation-delay: 0.08s; }
+    section:nth-child(3) { animation-delay: 0.14s; }
+    section:nth-child(4) { animation-delay: 0.20s; }
+    section:nth-child(5) { animation-delay: 0.26s; }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .section-head h2 {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .section-head::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* EXPERIENCE */
+    .exp + .exp {
+      margin-top: 32px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .exp-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .exp-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 20px;
+      font-weight: 400;
+    }
+
+    .exp-company {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      margin-top: 3px;
+      letter-spacing: 0.04em;
+    }
+
+    .exp-when {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 2px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    li {
+      padding-left: 18px;
+      position: relative;
+      font-size: 14px;
+      color: #3a3530;
+      font-weight: 300;
+    }
+
+    li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--light);
+      font-size: 13px;
+    }
+
+    /* CERTS */
+    .cert-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .cert-item {
+      background: var(--bg);
+      padding: 14px 18px;
+      font-size: 13px;
+      font-weight: 400;
+      transition: background 0.15s;
+    }
+
+    .cert-item:hover { background: var(--surface); }
+
+    /* HOMELAB */
+    .lab + .lab {
+      margin-top: 28px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    .lab-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 18px;
+      font-style: italic;
+      margin-bottom: 12px;
+    }
+
+    /* EDUCATION */
+    .edu + .edu {
+      margin-top: 28px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    .edu-degree {
+      font-family: 'Instrument Serif', serif;
+      font-size: 18px;
+    }
+
+    .edu-school {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      margin-top: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    .edu-note {
+      font-size: 13px;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 6px;
+    }
+
+    /* FOOTER */
+    footer {
+      padding-top: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer p {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--light);
+    }
+
+    .status {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pulse {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #2ecf5a;
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%,100% { opacity:1; }
+      50% { opacity: 0.3; }
+    }
+
+    @keyframes up {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media(max-width: 560px) {
+      header { grid-template-columns: 1fr; }
+      .contact-stack { text-align: left; }
+      .exp-when { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div>
+      <div class="role">IT Engineer · Network &amp; Cloud · Security</div>
+      <h1>Aaron<br><em>Henderson</em></h1>
+    </div>
+    <div class="contact-stack">
+      <a href="https://linkedin.com/in/hendaaro" target="_blank">LinkedIn ↗</a>
+      <a href="mailto:aarontomhenderson@gmail.com">aarontomhenderson@gmail.com</a>
+      <a href="tel:+15038752215">503.875.2215</a>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-head"><h2>Experience</h2></div>
+
+    <div class="exp">
+      <div class="exp-top">
+        <div>
+          <div class="exp-title">IT Service Desk Technician</div>
+          <div class="exp-company">NW Technology (MSP)</div>
+          <span class="tag">Current</span>
+        </div>
+        <div class="exp-when">Feb 2026 – Present<br>On-Site · Bellingham, WA</div>
+      </div>
+      <ul>
+        <li>Administered hybrid AD &amp; M365 identities for 200+ businesses across the PNW, including all PD, FD, and Courts for Whatcom and Skagit Counties.</li>
+        <li>Configured MDM through Intune, Airwatch, and Miradore.</li>
+        <li>Resolved 20+ T1/T2 service desk tickets daily via remote support tooling.</li>
+        <li>Deployed VoIP phones, IVR systems, and ring groups through 3CX and Teams Voice.</li>
+        <li>Managed surveillance systems via Ocularis and Verkada.</li>
+      </ul>
+    </div>
+
+    <div class="exp">
+      <div class="exp-top">
+        <div>
+          <div class="exp-title">IT Support Specialist</div>
+          <div class="exp-company">CIRC Living</div>
+        </div>
+        <div class="exp-when">Sep 2025 – Feb 2026<br>On-Site · Bellingham, WA</div>
+      </div>
+      <ul>
+        <li>Independently supported 200+ users; designed an IT Support &amp; Digital Navigator model for statewide WA deployment.</li>
+        <li>Resolved 250+ technical support requests covering accounts, devices, printers, and home networking.</li>
+        <li>Built a bootable image to automate laptop resets, standardizing configurations across the rental fleet.</li>
+        <li>Led security workshop for 40+ residents on phishing, device hygiene, and password best practices.</li>
+        <li>Delivered 1:1 digital literacy training with EDLQ surveys, quantifying skill gains for 200+ users.</li>
+      </ul>
+    </div>
+
+    <div class="exp">
+      <div class="exp-top">
+        <div>
+          <div class="exp-title">IT Contractor &amp; Consultant</div>
+          <div class="exp-company">Henderson Solutions · 1099</div>
+        </div>
+        <div class="exp-when">Jun 2023 – Present<br>Hybrid · Bellingham, WA</div>
+      </div>
+      <ul>
+        <li>Installed, repaired, and troubleshot workstations and network devices across Mac, Windows, and Linux.</li>
+        <li>Delivered two AI agent MVPs for a confidential early-stage AI media startup in Tennessee.</li>
+        <li>Consulted on network design, port mapping, service exposure, and secure access controls.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Homelab Projects</h2></div>
+
+    <div class="lab">
+      <div class="lab-title">Packet Tracer &amp; Physical Network Labs</div>
+      <ul>
+        <li>Implemented VLANs, EtherChannels, STP, OSPF, EIGRP, and FHRPs with IPv4/IPv6 addressing.</li>
+        <li>Deployed DHCP, DNS, NTP, NAT, ACLs, 802.1X, port security, SSH, Syslog, and SNMP.</li>
+        <li>Configured wireless with LWAPs, WLC management, WPA3, and RADIUS AAA authentication.</li>
+        <li>Architected QoS with DSCP marking (AF, CS, EF) and provisioned Cisco phones in voice VLANs.</li>
+      </ul>
+    </div>
+
+    <div class="lab">
+      <div class="lab-title">Home Wired &amp; Wireless Network Optimization</div>
+      <ul>
+        <li>Deployed Cat6a backbone to wall keystones using T568B, with structured cabling throughout.</li>
+        <li>Positioned APs via Wi-Fi analyzer data — achieved 10× throughput gains, 300+ Mb/s minimum.</li>
+        <li>Isolated guest Wi-Fi from internal network devices and self-hosted services.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Certifications</h2></div>
+    <div class="cert-list">
+      <div class="cert-item">Cisco CCNA (200-301 v1.1)</div>
+      <div class="cert-item">CompTIA Cloud+</div>
+      <div class="cert-item">CompTIA Security+</div>
+      <div class="cert-item">CompTIA Network+</div>
+      <div class="cert-item">CompTIA A+</div>
+      <div class="cert-item">ISC2 Certified in Cybersecurity</div>
+      <div class="cert-item">Axelos ITIL4 Foundations</div>
+      <div class="cert-item">Microsoft AD DS Admin (APL-1008)</div>
+      <div class="cert-item">LPI Linux Essentials (010-160)</div>
+      <div class="cert-item">3CX Engineer (Advanced &amp; Basic)</div>
+      <div class="cert-item">CJIS Security</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Education</h2></div>
+
+    <div class="edu">
+      <div class="edu-degree">B.S. Cloud &amp; Networking Engineering</div>
+      <div class="edu-school">Western Governors University · Salt Lake City, UT</div>
+      <div class="edu-note">National Society of Leadership and Success Honor Chapter · WGU Cybersecurity Club</div>
+    </div>
+
+    <div class="edu">
+      <div class="edu-degree">B.S. Computer Science, Minor in Cybersecurity</div>
+      <div class="edu-school">Oregon State University · Corvallis, OR — transferred to WGU</div>
+      <div class="edu-note">Dean's List · DAMSEC Cybersecurity Club</div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Aaron Henderson · Bellingham, WA</p>
+    <div class="status"><span class="pulse"></span>Open to opportunities</div>
+  </footer>
+
+</div>
+
+
+</body></html>
